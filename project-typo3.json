@@ -1,0 +1,44 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "TYPO3 projects: project plus TYPO3 major grouping and platform requirements",
+	"extends": [
+		"github>move-elevator/renovate-config:project"
+	],
+	"composerIgnorePlatformReqs": [
+		"ext-intl"
+	],
+	"packageRules": [
+		{
+			"description": "Changelogs of a dozen core packages would bloat the MR description",
+			"matchPackageNames": [
+				"typo3/cms-**"
+			],
+			"fetchChangeLogs": "off"
+		},
+		{
+			"description": "A TYPO3 major is one migration across all core packages",
+			"matchPackageNames": [
+				"typo3/cms-**",
+				"!typo3/cms-cli",
+				"!typo3/cms-composer-installers"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "TYPO3 CMS"
+		},
+		{
+			"matchDatasources": [
+				"packagist"
+			],
+			"matchPackageNames": [
+				"rector/**",
+				"ssch/typo3-rector"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "Rector"
+		}
+	]
+}

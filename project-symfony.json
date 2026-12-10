@@ -1,0 +1,43 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "Symfony projects: project plus Symfony major grouping",
+	"extends": [
+		"github>move-elevator/renovate-config:project"
+	],
+	"packageRules": [
+		{
+			"description": "Changelogs of a dozen framework packages would bloat the MR description",
+			"matchPackageNames": [
+				"symfony/**"
+			],
+			"fetchChangeLogs": "off"
+		},
+		{
+			"description": "A Symfony major is one migration across all framework packages. Exclusions follow group:symfony: packages with their own release line.",
+			"matchDatasources": [
+				"packagist"
+			],
+			"matchPackageNames": [
+				"symfony/**",
+				"!symfony/*contracts",
+				"!symfony/*pack",
+				"!symfony/flex",
+				"!symfony/maker-bundle",
+				"!symfony/monolog-bundle",
+				"!symfony/panther",
+				"!symfony/polyfill*",
+				"!symfony/proxy-manager-bridge",
+				"!symfony/security-guard",
+				"!symfony/stimulus-bundle",
+				"!symfony/templating",
+				"!symfony/thanks",
+				"!symfony/ux*",
+				"!symfony/webpack-encore-bundle"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "Symfony"
+		}
+	]
+}

@@ -1,0 +1,45 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "Base shared by all move elevator presets: one grouped update on Monday mornings, majors on approval, security fixes right away",
+	"extends": [
+		"config:recommended",
+		":semanticCommitTypeAll(chore)",
+		":enableVulnerabilityAlertsWithLabel(security)"
+	],
+	"timezone": "Europe/Berlin",
+	"schedule": [
+		"before 8am on Monday"
+	],
+	"rangeStrategy": "bump",
+	"commitBodyTable": true,
+	"osvVulnerabilityAlerts": true,
+	"packageRules": [
+		{
+			"description": "All non-major updates in one MR: chore(deps): update packages",
+			"matchUpdateTypes": [
+				"minor",
+				"patch",
+				"pin",
+				"digest"
+			],
+			"groupName": "packages",
+			"groupSlug": "packages"
+		},
+		{
+			"description": "Majors may need a migration, so they only appear in the Dependency Dashboard until someone approves them",
+			"matchUpdateTypes": [
+				"major"
+			],
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "Proprietary and premium packages are not available to Renovate",
+			"matchPackageNames": [
+				"move-elevator/site",
+				"move-elevator/site-package",
+				"tpwd/ke_search_premium"
+			],
+			"enabled": false
+		}
+	]
+}

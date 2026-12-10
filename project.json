@@ -1,0 +1,44 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "Applications with Composer and npm, framework-agnostic",
+	"extends": [
+		"github>move-elevator/renovate-config"
+	],
+	"constraints": {
+		"composer": "^2.0"
+	},
+	"postUpdateOptions": [
+		"npmInstallTwice",
+		"composerWithAll"
+	],
+	"lockFileMaintenance": {
+		"enabled": true,
+		"schedule": [
+			"before 8am on Monday"
+		]
+	},
+	"packageRules": [
+		{
+			"description": "PHP and Node.js versions follow the hosting, not Renovate",
+			"matchDepNames": [
+				"php",
+				"node"
+			],
+			"enabled": false
+		},
+		{
+			"description": "PHPUnit majors come with matching sebastian/* majors",
+			"matchDatasources": [
+				"packagist"
+			],
+			"matchPackageNames": [
+				"phpunit/**",
+				"sebastian/**"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "PHPUnit"
+		}
+	]
+}

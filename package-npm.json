@@ -1,0 +1,21 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "npm packages released with semantic-release: majors of peer dependencies are released as breaking change",
+	"extends": [
+		"github>move-elevator/renovate-config"
+	],
+	"packageRules": [
+		{
+			"matchDepTypes": [
+				"peerDependencies"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "major peer dependencies",
+			"groupSlug": "major-peer",
+			"commitMessagePrefix": "chore(deps)!:",
+			"commitBody": "BREAKING CHANGE: This PR contains major dependency updates and may require code changes."
+		}
+	]
+}
