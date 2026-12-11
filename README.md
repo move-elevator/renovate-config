@@ -30,8 +30,9 @@ A rule that applies to every project type belongs in `default.json`; everything 
 | **Minor, patch, pin, digest** | One MR for all packages: `chore(deps): update packages`, update table in the commit body |
 | **Majors** | Only listed in the Dependency Dashboard, an MR is created once someone ticks the checkbox |
 | **Range strategy** | `bump`: version constraints follow the update |
+| **Release age** | A release is only proposed once it is 1 day old, so broken or pulled releases are usually caught before |
 | **Security fixes** | Own MR per package right away, ignoring schedule and group, labelled `security` |
-| **Proprietary packages** | `move-elevator/site-package` and `tpwd/ke_search_premium` are ignored |
+| **Proprietary packages** | `move-elevator/api-client`, `move-elevator/site`, `move-elevator/site-package` and `tpwd/ke_search_premium` are ignored |
 
 ### `project`
 
