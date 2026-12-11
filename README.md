@@ -48,6 +48,15 @@ A rule that applies to every project type belongs in `default.json`; everything 
 |---------|----------|
 | **Major peer dependencies** | One grouped MR after approval, committed as `chore(deps)!:` with `BREAKING CHANGE` so semantic-release publishes a major |
 
+### `package-typo3`
+
+| Feature | Behavior |
+|---------|----------|
+| **Production dependencies** | `widen`: an approved major is added to the constraint (`^13.4 \|\| ^14.0`), older TYPO3 versions stay supported |
+| **Platform requirements** | `ext-*` and `lib-*` are ignored |
+| **Major groups** | TYPO3 CMS, PHPUnit, Rector |
+| **Test fixtures** | Extensions in `Tests/Functional/Fixtures/Extensions` are ignored |
+
 ## ⚡ Usage
 
 ```json

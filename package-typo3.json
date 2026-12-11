@@ -1,0 +1,76 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "TYPO3 extensions: production constraints widened to keep older TYPO3 versions supported",
+	"extends": [
+		"github>move-elevator/renovate-config"
+	],
+	"composerIgnorePlatformReqs": [
+		"ext-*",
+		"lib-*"
+	],
+	"packageRules": [
+		{
+			"description": "An approved major is added to the constraint (^13.4 || ^14.0) instead of replacing it",
+			"matchManagers": [
+				"composer"
+			],
+			"matchDepTypes": [
+				"require"
+			],
+			"rangeStrategy": "widen"
+		},
+		{
+			"description": "Changelogs of a dozen core packages would bloat the MR description",
+			"matchPackageNames": [
+				"typo3/cms-**"
+			],
+			"fetchChangeLogs": "off"
+		},
+		{
+			"description": "A TYPO3 major is one migration across all core packages",
+			"matchPackageNames": [
+				"typo3/cms-**",
+				"!typo3/cms-cli",
+				"!typo3/cms-composer-installers"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "TYPO3 CMS"
+		},
+		{
+			"description": "PHPUnit majors come with matching sebastian/* majors",
+			"matchDatasources": [
+				"packagist"
+			],
+			"matchPackageNames": [
+				"phpunit/**",
+				"sebastian/**"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "PHPUnit"
+		},
+		{
+			"matchDatasources": [
+				"packagist"
+			],
+			"matchPackageNames": [
+				"rector/**",
+				"ssch/typo3-rector"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"groupName": "Rector"
+		},
+		{
+			"description": "Fixture extensions of functional tests are not real dependencies",
+			"matchFileNames": [
+				"Tests/Functional/Fixtures/Extensions/**"
+			],
+			"enabled": false
+		}
+	]
+}
