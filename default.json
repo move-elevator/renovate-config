@@ -1,6 +1,6 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"description": "Base shared by all move elevator presets: one grouped update on Monday mornings, majors on approval, security fixes right away",
+	"description": "Base shared by all move elevator presets: one grouped update on Mondays, majors on approval, security fixes right away",
 	"extends": [
 		"config:recommended",
 		":semanticCommitTypeAll(chore)",
@@ -8,7 +8,7 @@
 	],
 	"timezone": "Europe/Berlin",
 	"schedule": [
-		"before 8am on Monday"
+		"on Monday"
 	],
 	"rangeStrategy": "bump",
 	"minimumReleaseAge": "1 day",

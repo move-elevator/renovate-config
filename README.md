@@ -26,7 +26,7 @@ A rule that applies to every project type belongs in `default.json`; everything 
 
 | Feature | Behavior |
 |---------|----------|
-| **Schedule** | Before 8am on Monday, Europe/Berlin |
+| **Schedule** | On Monday, Europe/Berlin |
 | **Minor, patch, pin, digest** | One MR for all packages: `chore(deps): update packages`, update table in the commit body |
 | **Majors** | Only listed in the Dependency Dashboard, an MR is created once someone ticks the checkbox |
 | **Range strategy** | `bump`: version constraints follow the update |
@@ -39,7 +39,7 @@ A rule that applies to every project type belongs in `default.json`; everything 
 | Feature | Behavior |
 |---------|----------|
 | **PHP/Node.js** | No updates, they follow the hosting |
-| **Lock file maintenance** | Own MR, before 8am on Monday |
+| **Lock file maintenance** | Own MR on Thursday, so it usually starts from the merged packages MR |
 | **Composer** | `composer update -W` |
 | **Major groups** | PHPUnit; `project-typo3` adds TYPO3 CMS and Rector, `project-symfony` adds Symfony |
 
