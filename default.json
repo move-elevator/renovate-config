@@ -1,10 +1,9 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"description": "Base shared by all move elevator presets: one grouped update on Mondays, majors on approval, security fixes right away",
+	"description": "Base shared by all move elevator presets: one grouped update on Mondays, majors on approval",
 	"extends": [
 		"config:recommended",
-		":semanticCommitTypeAll(chore)",
-		":enableVulnerabilityAlertsWithLabel(security)"
+		":semanticCommitTypeAll(chore)"
 	],
 	"timezone": "Europe/Berlin",
 	"schedule": [
@@ -13,7 +12,6 @@
 	"rangeStrategy": "bump",
 	"minimumReleaseAge": "1 day",
 	"commitBodyTable": true,
-	"osvVulnerabilityAlerts": true,
 	"packageRules": [
 		{
 			"description": "All non-major updates in one MR: chore(deps): update packages",
