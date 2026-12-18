@@ -14,6 +14,13 @@
 	"commitBodyTable": true,
 	"packageRules": [
 		{
+			"description": "Composer bump would turn ^14.3 into ^14.3.14, so constraints only change when an update leaves them (majors)",
+			"matchManagers": [
+				"composer"
+			],
+			"rangeStrategy": "update-lockfile"
+		},
+		{
 			"description": "All non-major updates in one MR: chore(deps): update packages",
 			"matchUpdateTypes": [
 				"minor",

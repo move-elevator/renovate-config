@@ -29,7 +29,7 @@ A rule that applies to every project type belongs in `default.json`; everything 
 | **Schedule** | On Monday, Europe/Berlin |
 | **Minor, patch, pin, digest** | One MR for all packages: `chore(deps): update packages`, update table in the commit body |
 | **Majors** | Only listed in the Dependency Dashboard, an MR is created once someone ticks the checkbox |
-| **Range strategy** | `bump`: version constraints follow the update |
+| **Range strategy** | `bump`: version constraints follow the update. Composer only updates the lock file as long as the new version fits the constraint, so `^14.3` stays `^14.3` until the next major |
 | **Release age** | A release is only proposed once it is 1 day old, so broken or pulled releases are usually caught before |
 | **Security fixes** | No separate MRs, they come with the regular updates. Composer ≥ 2.9 already blocks installing packages with known vulnerabilities |
 | **Proprietary packages** | `move-elevator/api-client`, `move-elevator/site`, `move-elevator/site-package` and `tpwd/ke_search_premium` are ignored |
