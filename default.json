@@ -3,6 +3,7 @@
 	"description": "Base shared by all move elevator presets: one grouped update on Mondays, majors on approval",
 	"extends": [
 		"config:recommended",
+		":semanticCommits",
 		":semanticCommitTypeAll(chore)"
 	],
 	"timezone": "Europe/Berlin",
