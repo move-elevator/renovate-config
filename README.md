@@ -31,7 +31,7 @@ A rule that applies to every project type belongs in `default.json`; everything 
 | **Majors** | Only listed in the Dependency Dashboard, an MR is created once someone ticks the checkbox |
 | **Range strategy** | `bump`: version constraints follow the update. Composer only updates the lock file as long as the new version fits the constraint, so `^14.3` stays `^14.3` until the next major |
 | **Release age** | A release is only proposed once it is 1 day old, so broken or pulled releases are usually caught before |
-| **Security fixes** | No separate MRs, they come with the regular updates. Composer ≥ 2.9 already blocks installing packages with known vulnerabilities |
+| **Security fixes** | Part of the Monday packages MR, which then gets the `security` label. Only the lock file is updated, constraints stay as they are. A constraint that already allows the fixed version (e.g. in a path package without a lock file) creates no update. Open vulnerabilities are listed in the Dependency Dashboard |
 | **Proprietary packages** | `move-elevator/api-client`, `move-elevator/site`, `move-elevator/site-package` and `tpwd/ke_search_premium` are ignored |
 
 ### `project`
