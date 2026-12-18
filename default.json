@@ -1,8 +1,9 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"description": "Base shared by all move elevator presets: one grouped update on Mondays, majors on approval",
+	"description": "Base shared by all move elevator presets: one grouped update on Mondays including security fixes, majors on approval",
 	"extends": [
 		"config:recommended",
+		":semanticCommits",
 		":semanticCommitTypeAll(chore)"
 	],
 	"timezone": "Europe/Berlin",
@@ -12,7 +13,30 @@
 	"rangeStrategy": "bump",
 	"minimumReleaseAge": "1 day",
 	"commitBodyTable": true,
+	"osvVulnerabilityAlerts": true,
+	"dependencyDashboard": {
+		"osvVulnerabilitySummary": "unresolved"
+	},
+	"vulnerabilityAlerts": {
+		"groupName": "packages",
+		"groupSlug": "packages",
+		"schedule": [
+			"on Monday"
+		],
+		"commitMessageSuffix": "",
+		"rangeStrategy": "update-lockfile",
+		"labels": [
+			"security"
+		]
+	},
 	"packageRules": [
+		{
+			"description": "Composer bump would turn ^14.3 into ^14.3.14, so constraints only change when an update leaves them (majors)",
+			"matchManagers": [
+				"composer"
+			],
+			"rangeStrategy": "update-lockfile"
+		},
 		{
 			"description": "All non-major updates in one MR: chore(deps): update packages",
 			"matchUpdateTypes": [
